@@ -11,6 +11,10 @@ $link-color: mix(#000, $primary-color, 15%);
 $masthead-link-color: #3d4144;
 $masthead-link-color-hover: $primary-color;
 $footer-background-color: mix(#fff, $primary-color, 93%);
+// 글자 크기 (화면이 넓어질수록 아래 값이 적용됩니다)
+$doc-font-size-medium: 16px;
+$doc-font-size-large: 16px;
+$doc-font-size-x-large: 17px;
 
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
 @import "minimal-mistakes";
