@@ -17,3 +17,6 @@ order: 4
 - C/C++
 - Java
 - Python
+
+# My other blogs
+- **Problem Solving Blog**: [acmicpc-blog](https://sujung4394.github.io/acmicpc-blog/)
