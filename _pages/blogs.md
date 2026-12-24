@@ -1,7 +1,6 @@
 ---
 title: Blogs
-icon: fas fa-blog
-order: 5
+permalink: /blogs/
 ---
 
 - **Problem Solving Blog**: [acmicpc-blog](https://sujung4394.github.io/acmicpc-blog/)

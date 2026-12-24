@@ -1,0 +1,17 @@
+<!-- assets/img/favicons 폴더에 파일을 넣으면 자동으로 적용됩니다. -->
+{% for file in site.static_files %}
+  {% case file.path %}
+    {% when '/assets/img/favicons/favicon-96x96.png' %}
+      <link rel="icon" type="image/png" sizes="96x96" href="{{ file.path | relative_url }}">
+    {% when '/assets/img/favicons/favicon.svg' %}
+      <link rel="icon" type="image/svg+xml" href="{{ file.path | relative_url }}">
+    {% when '/assets/img/favicons/favicon.ico' %}
+      <link rel="shortcut icon" href="{{ file.path | relative_url }}">
+    {% when '/assets/img/favicons/apple-touch-icon.png' %}
+      <link rel="apple-touch-icon" sizes="180x180" href="{{ file.path | relative_url }}">
+  {% endcase %}
+{% endfor %}
+
+{% if page.math %}
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+{% endif %}

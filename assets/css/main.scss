@@ -1,0 +1,88 @@
+---
+# 사이트 전체 스타일입니다. 맨 아래에 직접 CSS를 추가할 수 있습니다.
+search: false
+---
+
+@charset "utf-8";
+
+// 대표 색상은 _config.yml의 brand_color에서 바꿉니다.
+$primary-color: {{ site.brand_color | default: '#6f777d' }};
+$link-color: mix(#000, $primary-color, 15%);
+$masthead-link-color: #3d4144;
+$masthead-link-color-hover: $primary-color;
+$footer-background-color: mix(#fff, $primary-color, 93%);
+
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
+@import "minimal-mistakes";
+
+// 상단의 대표 색상 선
+.masthead {
+  border-top: 5px solid $primary-color;
+}
+
+.site-title {
+  color: $primary-color !important;
+}
+
+.site-subtitle {
+  color: $text-color;
+}
+
+// 한글이 단어 중간에서 끊기지 않게 합니다.
+.page__title,
+.page__content,
+.author__bio,
+.archive {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+// 왼쪽 사이드바의 카테고리 목록
+.category-nav {
+  display: none;
+  margin-top: 1.5em;
+  font-size: $type-size-6;
+
+  @include breakpoint($large) {
+    display: block;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  ul ul {
+    padding-left: 1em;
+  }
+
+  ul,
+  li {
+    font-size: inherit;
+  }
+
+  li {
+    margin: 0.35em 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: $link-color;
+      text-decoration: underline;
+    }
+  }
+}
+
+.category-nav__title {
+  margin: 0 0 0.5em;
+}
+
+.category-nav__count {
+  opacity: 0.6;
+}
+
+// 직접 만든 스타일은 여기 아래에 추가하세요.

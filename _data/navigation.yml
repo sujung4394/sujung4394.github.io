@@ -1,0 +1,12 @@
+# 상단 메뉴입니다. 적은 순서대로 왼쪽부터 표시됩니다.
+main:
+  - title: "Posts"
+    url: /archives/
+  - title: "Categories"
+    url: /categories/
+  - title: "Tags"
+    url: /tags/
+  - title: "Blogs"
+    url: /blogs/
+  - title: "About"
+    url: /about/

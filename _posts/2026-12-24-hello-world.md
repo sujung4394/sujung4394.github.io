@@ -1,5 +1,4 @@
 ---
-layout: post
 title:  "Hello World!!"
 date:   2026-12-24 23:59:00 +0900
 categories: overview

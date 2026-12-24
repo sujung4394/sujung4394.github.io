@@ -1,0 +1,35 @@
+<!-- 프로필 아래의 카테고리 목록입니다. 글의 categories를 읽어 자동으로 만들어집니다. -->
+{% if site.categories.size > 0 %}
+  {% assign sorted_categories = site.categories | sort %}
+  <nav class="category-nav" aria-label="Categories">
+    <h4 class="category-nav__title">Categories</h4>
+    <ul>
+      {% for category in sorted_categories %}
+        {% assign first_post = category[1] | first %}
+        {% if first_post.categories[0] == category[0] %}
+          <li>
+            <a href="{{ '/categories/' | relative_url }}#{{ category[0] | slugify }}">{{ category[0] }}</a>
+            <span class="category-nav__count">{{ category[1] | size }}</span>
+            {% assign subs = '' | split: '' %}
+            {% for post in category[1] %}
+              {% if post.categories[1] %}
+                {% assign subs = subs | push: post.categories[1] %}
+              {% endif %}
+            {% endfor %}
+            {% assign subs = subs | uniq | sort %}
+            {% if subs.size > 0 %}
+              <ul>
+                {% for sub in subs %}
+                  <li>
+                    <a href="{{ '/categories/' | relative_url }}#{{ sub | slugify }}">{{ sub }}</a>
+                    <span class="category-nav__count">{{ site.categories[sub] | size }}</span>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </nav>
+{% endif %}
