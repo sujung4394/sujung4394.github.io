@@ -1,7 +1,5 @@
 # sujung4394's blog
 
-[About](#about) · [Related Blog](#related-blog) · [License](#license)
-
 ## About
 
 서정훈의 개인 기술 블로그 저장소입니다.
