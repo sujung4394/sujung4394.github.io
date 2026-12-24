@@ -14,4 +14,4 @@
 ## License
 
 - **Posts**: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- **Template**: [MIT](LICENSE), based on [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes)
+- **Template**: [MIT](LICENSE), based on [Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/)
