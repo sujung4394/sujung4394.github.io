@@ -5,7 +5,7 @@
 서정훈의 개인 기술 블로그 저장소입니다.
 
 - **Blog**: <https://sujung4394.github.io>
-- **Built with**: [Jekyll](https://jekyllrb.com), [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes)
+- **Built with**: [Jekyll](https://jekyllrb.com), [Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/)
 
 ## Related Blog
 
@@ -14,4 +14,4 @@
 ## License
 
 - **Posts**: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- **Template**: [MIT](LICENSE), based on [Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/)
+- **Template**: [MIT](LICENSE), based on [Minimal Mistakes](https://github.com/mmistakes/minimal-mistakes)
