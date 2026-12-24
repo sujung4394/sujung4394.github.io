@@ -13,6 +13,10 @@
 - type: rss
   icon: "fas fa-rss"
   noblank: true
+
+- type: acmicpc-blog
+  icon: "fas fa-code"
+  url: "https://sujung4394.github.io/acmicpc-blog/"
 # Uncomment and complete the url below to enable more contact options
 #
 # - type: mastodon
