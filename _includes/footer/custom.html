@@ -33,6 +33,26 @@
       index.prepend(all);
     }
 
+    // Categories의 카드에는 최근 글 제목을 함께 보여줍니다.
+    var RECENT_COUNT = 3;
+    if (backLabel === 'Category list') {
+      index.classList.add('taxonomy__index--detailed');
+      index.querySelectorAll('li').forEach(function (card) {
+        var section = selectedSection(card.querySelector('a').hash);
+        var recent = document.createElement('ul');
+        recent.className = 'taxonomy__recent';
+        Array.from(section.querySelectorAll('.archive__item-title a')).slice(0, RECENT_COUNT).forEach(function (title) {
+          var item = document.createElement('li');
+          var link = document.createElement('a');
+          link.href = title.href;
+          link.textContent = title.textContent.trim();
+          item.append(link);
+          recent.append(item);
+        });
+        card.append(recent);
+      });
+    }
+
     // 페이지 번호가 들어갈 자리를 만듭니다.
     var pager = document.createElement('nav');
     pager.className = 'pagination';
