@@ -329,3 +329,12 @@ $footer-background-color: mix(#fff, $primary-color, 93%);
 .author__urls.social-icons i {
   color: inherit;
 }
+
+// 글 안의 프로그래밍 언어 아이콘
+.page__content .lang-icon {
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  margin: 0;
+  vertical-align: -0.2em;
+}
