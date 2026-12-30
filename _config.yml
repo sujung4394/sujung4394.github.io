@@ -29,6 +29,9 @@ author:
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
       url: "https://github.com/sujung4394"
+    - label: "LinkedIn"
+      icon: "fab fa-fw fa-linkedin"
+      url: "https://www.linkedin.com/in/jeonghun-seo"
     - label: "Problem Solving Blog"
       icon: "fas fa-fw fa-code"
       url: "https://sujung4394.github.io/acmicpc-blog/"
@@ -40,6 +43,9 @@ footer:
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
       url: "https://github.com/sujung4394"
+    - label: "LinkedIn"
+      icon: "fab fa-fw fa-linkedin"
+      url: "https://www.linkedin.com/in/jeonghun-seo"
 copyright: "Jeonghun Seo"
 
 # ---------- 기능 ----------
