@@ -311,3 +311,8 @@ $footer-background-color: mix(#fff, $primary-color, 93%);
 .page__meta-sep {
   display: none;
 }
+
+// 왼쪽 프로필의 링크 아이콘을 모두 같은 회색으로 표시합니다.
+.author__urls.social-icons i {
+  color: inherit;
+}
