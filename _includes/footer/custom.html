@@ -1,35 +1,122 @@
-<!-- 카테고리나 태그를 선택하면 그 항목의 글만 표시합니다. (main.scss와 함께 동작) -->
+<!--
+  Posts: 전체 글(All)과 연도별 글을 보여줍니다.
+  Categories, Tags: 처음에는 목록만 보여주고, 하나를 고르면 그 글만 보여줍니다.
+  글이 많으면 페이지로 나눕니다.
+-->
 <script>
-  window.addEventListener('click', function (event) {
-    var link = event.target.closest('a[href*="#"]');
-    if (!link || link.pathname !== location.pathname) return;
-
-    // All: 선택을 해제하고 주소 끝에 남는 #도 지웁니다.
-    if (link.classList.contains('taxonomy__all')) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      location.hash = '';
-      history.replaceState(null, '', location.pathname);
-      return;
-    }
-
-    var section = document.getElementById(decodeURIComponent(link.hash.slice(1)));
-    if (section && section.classList.contains('taxonomy__section')) {
-      // 테마의 부드러운 스크롤 대신 브라우저의 기본 이동을 사용합니다.
-      event.stopImmediatePropagation();
-    }
-  }, true);
-
-  // 목록 맨 앞에 전체 보기(All)를 추가합니다.
   (function () {
     var index = document.querySelector('.taxonomy__index');
     if (!index) return;
 
-    var urls = Array.from(document.querySelectorAll('.taxonomy__section .archive__item-title a'), function (a) {
-      return a.href;
-    });
-    var item = document.createElement('li');
-    item.innerHTML = '<a href="#" class="taxonomy__all"><strong>All</strong> <span class="taxonomy__count">' + new Set(urls).size + '</span></a>';
-    index.prepend(item);
+    // 한 페이지에 표시할 글 수 (_config.yml의 paginate 값을 따릅니다)
+    var PAGE_SIZE = {{ site.paginate | default: 10 }};
+    var sections = Array.from(document.querySelectorAll('.taxonomy__section'));
+
+    // Categories, Tags에서 목록으로 돌아가는 링크의 이름입니다. Posts에는 없습니다.
+    var backLabel = {
+      '{{ site.category_archive.path | relative_url }}': 'Category list',
+      '{{ site.tag_archive.path | relative_url }}': 'Tag list'
+    }[location.pathname];
+
+    var back = document.createElement('a');
+    back.className = 'taxonomy__back';
+    back.href = location.pathname;
+    back.textContent = '← ' + backLabel;
+    back.hidden = true;
+    index.before(back);
+
+    // Posts에는 목록 맨 앞에 전체 보기(All)를 추가합니다.
+    if (!backLabel) {
+      var count = document.querySelectorAll('.taxonomy__section .archive__item-title').length;
+      var all = document.createElement('li');
+      all.innerHTML = '<a href="' + location.pathname + '"><strong>All</strong> <span class="taxonomy__count">' + count + '</span></a>';
+      index.prepend(all);
+    }
+
+    // 페이지 번호가 들어갈 자리를 만듭니다.
+    var pager = document.createElement('nav');
+    pager.className = 'pagination';
+    pager.setAttribute('aria-label', 'Pagination');
+    sections[sections.length - 1].after(pager);
+
+    // 현재 주소에서 선택한 항목을 찾습니다.
+    function selectedSection(hash) {
+      var id = decodeURIComponent(hash.slice(1));
+      return sections.find(function (section) { return section.id === id; });
+    }
+
+    function pageUrl(page) {
+      var selected = selectedSection(location.hash);
+      return location.pathname + (page > 1 ? '?page=' + page : '') + (selected ? '#' + selected.id : '');
+    }
+
+    function addPageLink(list, label, page, state) {
+      var item = document.createElement('li');
+      var link = document.createElement('a');
+      link.textContent = label;
+      link.className = state || '';
+      if (!state) link.href = pageUrl(page);
+      if (state === 'current') link.setAttribute('aria-current', 'page');
+      item.append(link);
+      list.append(item);
+    }
+
+    // 주소에 맞춰 글과 페이지 번호를 표시합니다.
+    function render() {
+      var selected = selectedSection(location.hash);
+      var visible = selected ? [selected] : (backLabel ? [] : sections);
+      index.hidden = Boolean(backLabel && selected);
+      back.hidden = !index.hidden;
+
+      var items = visible.flatMap(function (section) {
+        return Array.from(section.querySelectorAll('.list__item, .grid__item'));
+      });
+      var total = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+      var page = parseInt(new URLSearchParams(location.search).get('page'), 10) || 1;
+      page = Math.min(Math.max(page, 1), total);
+      var shown = new Set(items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE));
+
+      sections.forEach(function (section) {
+        var count = 0;
+        section.querySelectorAll('.list__item, .grid__item').forEach(function (item) {
+          item.hidden = !(visible.includes(section) && shown.has(item));
+          if (!item.hidden) count++;
+        });
+        section.hidden = count === 0;
+      });
+
+      pager.replaceChildren();
+      pager.hidden = total === 1;
+      var list = document.createElement('ul');
+      addPageLink(list, 'Previous', page - 1, page === 1 ? 'disabled' : '');
+      for (var i = 1; i <= total; i++) {
+        if (i === 1 || i === total || Math.abs(i - page) <= 1) {
+          addPageLink(list, i, i, i === page ? 'current' : '');
+        } else if (Math.abs(i - page) === 2) {
+          addPageLink(list, '…', i, 'disabled');
+        }
+      }
+      addPageLink(list, 'Next', page + 1, page === total ? 'disabled' : '');
+      pager.append(list);
+    }
+
+    // 같은 페이지 안의 링크는 새로고침하지 않고 주소만 바꿉니다.
+    window.addEventListener('click', function (event) {
+      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      var link = event.target.closest('a[href]');
+      if (!link || link.origin !== location.origin || link.pathname !== location.pathname) return;
+      if (link !== back && !index.contains(link) && !pager.contains(link) && !selectedSection(link.hash)) return;
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      // 카테고리나 태그를 새로 고르면 1페이지부터 보여줍니다.
+      var url = pager.contains(link) ? link.href : link.origin + link.pathname + link.hash;
+      if (url !== location.href) history.pushState(null, '', url);
+      render();
+      window.scrollTo(0, 0);
+    }, true);
+
+    window.addEventListener('popstate', render);
+    render();
   })();
 </script>
