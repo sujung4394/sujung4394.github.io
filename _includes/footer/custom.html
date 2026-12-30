@@ -10,4 +10,17 @@
       event.stopImmediatePropagation();
     }
   }, true);
+  
+  // 목록 맨 앞에 전체 보기(All)를 추가합니다.
+  (function () {
+    var index = document.querySelector('.taxonomy__index');
+    if (!index) return;
+
+    var urls = Array.from(document.querySelectorAll('.taxonomy__section .archive__item-title a'), function (a) {
+      return a.href;
+    });
+    var item = document.createElement('li');
+    item.innerHTML = '<a href="' + location.pathname + '"><strong>All</strong> <span class="taxonomy__count">' + new Set(urls).size + '</span></a>';
+    index.prepend(item);
+  })();
 </script>
