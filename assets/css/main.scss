@@ -119,3 +119,16 @@ $footer-background-color: mix(#fff, $primary-color, 93%);
     font-size: 0.8em;
   }
 }
+
+// 홈 화면의 Recent posts 제목 (다른 페이지의 제목과 같은 크기와 색)
+.layout--home {
+  .page__title {
+    display: none;
+  }
+
+  .archive__subtitle {
+    margin-top: 0;
+    font-size: $type-size-3;
+    color: $text-color;
+  }
+}
