@@ -20,7 +20,7 @@ permalink: /about/
 - **정보처리기능사(현 프로그래밍기능사)**(Craftsman Information Processing) (Jun. 2025)
 - **COS Pro 1급 C++**(Coding Specialist Professional Level 1) (May 2024)
 
-# Stack
+# Skills
 - ![C](https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/c/c-original.svg){: .lang-icon} ![C++](https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/cplusplus/cplusplus-original.svg){: .lang-icon} C/C++
 - ![Java](https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/java/java-original.svg){: .lang-icon} Java
 - ![Python](https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/python/python-original.svg){: .lang-icon} Python
