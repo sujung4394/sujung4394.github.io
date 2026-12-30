@@ -14,6 +14,7 @@ title: "sujung4394's blog"
 subtitle: "서정훈의 블로그" # 상단 제목 아래 문구
 description: "간단한 기술 블로그 작성" # 검색 결과와 링크 미리보기에 쓰이는 설명
 url: "https://sujung4394.github.io"
+copyright_url: "https://sujung4394.github.io/about/"
 baseurl: ""
 repository: "sujung4394/sujung4394.github.io"
 
