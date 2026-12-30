@@ -260,8 +260,12 @@ $footer-background-color: mix(#fff, $primary-color, 93%);
 
 // 글 목록: 제목은 검은색, 마우스를 올렸을 때만 대표 색
 .archive__item-title {
-  font-size: 1.15em;
+  font-size: 1.05em;
   letter-spacing: -0.01em;
+
+  @include breakpoint($large) {
+    font-size: 0.9em;
+  }
 
   a {
     color: $text-color;
@@ -290,11 +294,20 @@ $footer-background-color: mix(#fff, $primary-color, 93%);
     margin: 0;
     font-size: 0.85em;
     color: $muted-text-color;
+
+    @include breakpoint($large) {
+      font-size: 0.75em;
+    }
   }
 }
 
 .layout--home .archive__subtitle {
   margin-bottom: 0;
+}
+
+// 선택한 카테고리, 태그, 연도의 이름 (글 제목보다 크게)
+.taxonomy__section .archive__subtitle {
+  font-size: 1.2em;
 }
 
 .taxonomy__section {
