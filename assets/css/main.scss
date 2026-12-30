@@ -164,3 +164,74 @@ $footer-background-color: mix(#fff, $primary-color, 93%);
     margin-top: 1em;
   }
 }
+
+// Posts, Categories, Tags의 항목 카드
+.taxonomy__index {
+  grid-gap: 0.75em;
+
+  > li {
+    margin: 0;
+    border: 1px solid mix(#000, $border-color, 10%);
+    border-radius: 8px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:hover {
+      border-color: $primary-color;
+      box-shadow: 0 2px 8px rgba(#000, 0.08);
+    }
+
+    > a {
+      align-items: center;
+      padding: 0.6em 0.9em;
+      border-bottom: 0;
+    }
+  }
+
+  .taxonomy__count {
+    padding: 0.1em 0.6em;
+    font-size: 0.85em;
+    color: $link-color;
+    background: mix(#fff, $primary-color, 90%);
+    border-radius: 999px;
+  }
+}
+
+// Categories의 카드 (최근 글 제목 포함)
+.taxonomy__index--detailed {
+  grid-template-columns: 1fr;
+
+  @include breakpoint($medium) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  > li > a {
+    padding-top: 0.9em;
+    font-size: 1.2em;
+  }
+}
+
+.taxonomy__index .taxonomy__recent {
+  margin: 0;
+  padding: 0 1.1em 1em;
+  list-style: none;
+
+  li {
+    overflow: hidden;
+    margin: 0.35em 0;
+    font-size: inherit;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  a {
+    display: inline;
+    padding: 0;
+    color: $muted-text-color;
+    border-bottom: 0;
+
+    &:hover {
+      color: $link-color;
+      text-decoration: underline;
+    }
+  }
+}
