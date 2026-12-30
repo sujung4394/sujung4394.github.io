@@ -20,7 +20,7 @@ repository: "sujung4394/sujung4394.github.io"
 # ---------- 프로필 (왼쪽 사이드바) ----------
 author:
   name: "Jeonghun Seo"
-  # avatar: "/assets/img/avatar.jpg" # 사진을 넣은 뒤 맨 앞의 "# "을 지우세요
+  avatar: "/assets/img/avatar.jpg" # 사진을 넣은 뒤 맨 앞의 "# "을 지우세요
   bio: "기술을 간단히 정리하는 블로그입니다."
   links:
     - label: "Email"
