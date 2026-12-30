@@ -4,13 +4,22 @@
     var link = event.target.closest('a[href*="#"]');
     if (!link || link.pathname !== location.pathname) return;
 
+    // All: 선택을 해제하고 주소 끝에 남는 #도 지웁니다.
+    if (link.classList.contains('taxonomy__all')) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      location.hash = '';
+      history.replaceState(null, '', location.pathname);
+      return;
+    }
+
     var section = document.getElementById(decodeURIComponent(link.hash.slice(1)));
     if (section && section.classList.contains('taxonomy__section')) {
       // 테마의 부드러운 스크롤 대신 브라우저의 기본 이동을 사용합니다.
       event.stopImmediatePropagation();
     }
   }, true);
-  
+
   // 목록 맨 앞에 전체 보기(All)를 추가합니다.
   (function () {
     var index = document.querySelector('.taxonomy__index');
@@ -20,7 +29,7 @@
       return a.href;
     });
     var item = document.createElement('li');
-    item.innerHTML = '<a href="' + location.pathname + '"><strong>All</strong> <span class="taxonomy__count">' + new Set(urls).size + '</span></a>';
+    item.innerHTML = '<a href="#" class="taxonomy__all"><strong>All</strong> <span class="taxonomy__count">' + new Set(urls).size + '</span></a>';
     index.prepend(item);
   })();
 </script>
