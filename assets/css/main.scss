@@ -120,6 +120,7 @@ $footer-background-color: mix(#fff, $primary-color, 93%);
   }
 }
 
+
 // 홈 화면의 Recent posts 제목 (다른 페이지의 제목과 같은 크기와 색)
 .layout--home {
   .page__title {
@@ -133,14 +134,33 @@ $footer-background-color: mix(#fff, $primary-color, 93%);
   }
 }
 
-// 카테고리나 태그를 선택하면 그 항목의 글만 표시합니다.
+// Posts, Categories, Tags 페이지의 글 목록 (_includes/footer/custom.html과 함께 동작)
 .taxonomy__section {
   scroll-margin-top: 100vh;
-}
 
-.archive:has(.taxonomy__section:target) {
-  .taxonomy__section:not(:target),
   .back-to-top {
     display: none;
+  }
+}
+
+.archive [hidden] {
+  display: none !important;
+}
+
+// 카테고리, 태그 목록으로 돌아가는 링크
+.taxonomy__back {
+  display: inline-block;
+  margin-top: 0.5em;
+  font-size: $type-size-6;
+  color: $muted-text-color;
+  text-decoration: none;
+
+  &:hover {
+    color: $link-color;
+    text-decoration: underline;
+  }
+
+  &:not([hidden]) ~ .taxonomy__section {
+    margin-top: 1em;
   }
 }
