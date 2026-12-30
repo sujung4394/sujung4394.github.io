@@ -14,6 +14,9 @@ permalink: /about/
 - **Dongguk University**, B. S. in Department of Computer Science and Artificial Intelligence (Mar. 2022 – Present)
 - **NOSLAB** Undergraduate Intern (Dec. 2026 - Present)
 
+# Other blogs
+- PS Blog: [acmicpc-blog](https://sujung4394.github.io/acmicpc-blog/)
+
 # Stack
 - C/C++
 - Java
