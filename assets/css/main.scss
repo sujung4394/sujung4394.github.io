@@ -5,6 +5,10 @@ search: false
 
 @charset "utf-8";
 
+// 본문 글꼴 (Pretendard)
+@import url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css");
+$sans-serif: "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
 // 대표 색상은 _config.yml의 brand_color에서 바꿉니다.
 $primary-color: {{ site.brand_color | default: '#6f777d' }};
 $link-color: mix(#000, $primary-color, 15%);
@@ -15,17 +19,18 @@ $footer-background-color: mix(#fff, $primary-color, 93%);
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
 @import "minimal-mistakes";
 
-// 상단의 대표 색상 선
+// 상단의 색상 선은 사용하지 않습니다.
 .masthead {
-  border-top: 5px solid $primary-color;
+  border-top: 0;
 }
 
 .site-title {
-  color: $primary-color !important;
+  color: $text-color !important;
 }
 
 .site-subtitle {
-  color: $text-color;
+  font-weight: 400;
+  color: $muted-text-color;
 }
 
 // 한글이 단어 중간에서 끊기지 않게 합니다.
@@ -242,4 +247,82 @@ $footer-background-color: mix(#fff, $primary-color, 93%);
     padding: 0.4em 0.55em;
     font-size: 0.75rem;
   }
+}
+
+// ---------- 디자인 다듬기 ----------
+
+// 상단 메뉴: 글씨를 줄이고 검색 아이콘을 회색으로
+.greedy-nav .visible-links a {
+  @include breakpoint($large) {
+    font-size: 0.9em;
+  }
+}
+
+.search__toggle,
+.search__toggle:hover {
+  color: $muted-text-color;
+}
+
+.greedy-nav__toggle .navicon,
+.greedy-nav__toggle .navicon::before,
+.greedy-nav__toggle .navicon::after {
+  background: $text-color;
+}
+
+.greedy-nav__toggle.close .navicon {
+  background: transparent;
+}
+
+// 글 목록: 제목은 검은색, 마우스를 올렸을 때만 대표 색
+.archive__item-title {
+  font-size: 1.15em;
+  letter-spacing: -0.01em;
+
+  a {
+    color: $text-color;
+    text-decoration: none;
+
+    &:hover {
+      color: $primary-color;
+    }
+  }
+}
+
+.archive .list__item {
+  margin: 0;
+  padding: 1.25em 0;
+  border-bottom: 1px solid $border-color;
+
+  .archive__item-title {
+    margin: 0 0 0.3em;
+  }
+
+  .page__meta {
+    margin: 0 0 0.4em;
+  }
+
+  .archive__item-excerpt {
+    margin: 0;
+    font-size: 0.85em;
+    color: $muted-text-color;
+  }
+}
+
+.layout--home .archive__subtitle {
+  margin-bottom: 0;
+}
+
+.taxonomy__section {
+  border-bottom: 0;
+
+  &:not(:last-child) {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+// 읽는 시간은 숨기고 날짜만 표시
+.page__meta-readtime,
+.page__meta-sep {
+  display: none;
 }
