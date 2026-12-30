@@ -235,3 +235,11 @@ $footer-background-color: mix(#fff, $primary-color, 93%);
     }
   }
 }
+
+/* 휴대폰에서는 페이지 버튼을 줄여 한 줄에 나오게 합니다. */
+@media (max-width: 599px) {
+  .pagination li a {
+    padding: 0.4em 0.55em;
+    font-size: 0.75rem;
+  }
+}
