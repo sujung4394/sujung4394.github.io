@@ -3,6 +3,8 @@ title: About me
 permalink: /about/
 ---
 
+![서정훈]({{ '/assets/img/about.jpg' | relative_url }}){: .align-right width="120" style="border-radius: 12px"}
+
 - 서정훈(Jeonghun Seo)
 - Github: [sujung4394](https://github.com/sujung4394)
 - Email: sujung4394@gmail.com
