@@ -338,3 +338,27 @@ $footer-background-color: mix(#fff, $primary-color, 93%);
   margin: 0;
   vertical-align: -0.2em;
 }
+
+// About의 사진: PC에서는 본문 오른쪽의 빈 공간에 둡니다.
+.about-photo {
+  display: block;
+  width: 160px;
+  margin: 0 auto 1em;
+  border-radius: 12px;
+
+  @include breakpoint($small) {
+    float: right;
+    width: 120px;
+    margin: 0 0 1em 1em;
+  }
+
+  @include breakpoint($large) {
+    width: 160px;
+    margin: 0 -180px 0 0;
+  }
+
+  @include breakpoint($x-large) {
+    width: 220px;
+    margin-right: -250px;
+  }
+}
