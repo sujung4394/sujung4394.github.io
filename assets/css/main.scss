@@ -19,13 +19,13 @@ $footer-background-color: mix(#fff, $primary-color, 93%);
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
 @import "minimal-mistakes";
 
-// 상단의 색상 선은 사용하지 않습니다.
+// 상단의 대표 색상 선
 .masthead {
-  border-top: 0;
+  border-top: 5px solid $primary-color;
 }
 
 .site-title {
-  color: $text-color !important;
+  color: $primary-color !important;
 }
 
 .site-subtitle {
@@ -251,26 +251,11 @@ $footer-background-color: mix(#fff, $primary-color, 93%);
 
 // ---------- 디자인 다듬기 ----------
 
-// 상단 메뉴: 글씨를 줄이고 검색 아이콘을 회색으로
+// 상단 메뉴: 글씨를 조금 줄입니다.
 .greedy-nav .visible-links a {
   @include breakpoint($large) {
     font-size: 0.9em;
   }
-}
-
-.search__toggle,
-.search__toggle:hover {
-  color: $muted-text-color;
-}
-
-.greedy-nav__toggle .navicon,
-.greedy-nav__toggle .navicon::before,
-.greedy-nav__toggle .navicon::after {
-  background: $text-color;
-}
-
-.greedy-nav__toggle.close .navicon {
-  background: transparent;
 }
 
 // 글 목록: 제목은 검은색, 마우스를 올렸을 때만 대표 색
