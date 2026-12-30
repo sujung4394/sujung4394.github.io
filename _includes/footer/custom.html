@@ -1,0 +1,13 @@
+<!-- 카테고리나 태그를 선택하면 그 항목의 글만 표시합니다. (main.scss와 함께 동작) -->
+<script>
+  window.addEventListener('click', function (event) {
+    var link = event.target.closest('a[href*="#"]');
+    if (!link || link.pathname !== location.pathname) return;
+
+    var section = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    if (section && section.classList.contains('taxonomy__section')) {
+      // 테마의 부드러운 스크롤 대신 브라우저의 기본 이동을 사용합니다.
+      event.stopImmediatePropagation();
+    }
+  }, true);
+</script>
