@@ -132,3 +132,15 @@ $footer-background-color: mix(#fff, $primary-color, 93%);
     color: $text-color;
   }
 }
+
+// 카테고리나 태그를 선택하면 그 항목의 글만 표시합니다.
+.taxonomy__section {
+  scroll-margin-top: 100vh;
+}
+
+.archive:has(.taxonomy__section:target) {
+  .taxonomy__section:not(:target),
+  .back-to-top {
+    display: none;
+  }
+}
