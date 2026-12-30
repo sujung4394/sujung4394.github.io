@@ -16,7 +16,7 @@ tags: [overview]
 많은 관심 부탁드립니다!
 
 # English
-Hi, I'm JeongHun Seo.
+Hi, I'm Jeonghun Seo.
 
 I run this small tech blog and post here from time to time.
 
