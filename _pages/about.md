@@ -11,8 +11,8 @@ permalink: /about/
 - Email: sujung4394@gmail.com
 
 # Experience
-- **NOSLAB** Undergraduate Intern (Dec. 2026 - Present)
-- **Dongguk University**, B. S. in Department of Computer Science and Artificial Intelligence (Mar. 2022 – Present)
+- [**NOSLAB**](https://noslab.github.io/) Undergraduate Intern (Dec. 2026 - Present)
+- [**Dongguk University**](https://www.dongguk.edu/main), B. S. in [Department of Computer Science and Artificial Intelligence](https://ai.dongguk.edu/main) (Mar. 2022 – Present)
 
 # Certifications
 - **SQL 개발자**(SQLD, SQL Developer) (Mar.&nbsp;2026)
